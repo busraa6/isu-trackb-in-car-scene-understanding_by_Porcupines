@@ -1,0 +1,405 @@
+{
+ "created": "2026-11-03",
+ "encoder": {
+  "name": "dinov2_small",
+  "repo": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "kind": "dinov2"
+ },
+ "crop_order": [
+  "full",
+  "driver",
+  "driver_phone",
+  "codriver",
+  "front_objects",
+  "rear_left",
+  "rear_right",
+  "suitcase"
+ ],
+ "crop_boxes_960x540": {
+  "full": [
+   0,
+   0,
+   960,
+   540
+  ],
+  "driver": [
+   503,
+   104,
+   841,
+   540
+  ],
+  "driver_phone": [
+   614,
+   199,
+   680,
+   300
+  ],
+  "codriver": [
+   140,
+   131,
+   450,
+   540
+  ],
+  "front_objects": [
+   312,
+   367,
+   438,
+   484
+  ],
+  "rear_left": [
+   486,
+   70,
+   618,
+   269
+  ],
+  "rear_right": [
+   316,
+   71,
+   460,
+   401
+  ],
+  "suitcase": [
+   415,
+   168,
+   544,
+   286
+  ]
+ },
+ "train": {
+  "syn": 4784,
+  "augment": "sensor_v1",
+  "real": 30,
+  "real_weight": 20.0,
+  "splits": "reports/splits_v2.json"
+ },
+ "features": {
+  "driver_gender": {
+   "classes": [
+    "FEMALE",
+    "MALE"
+   ],
+   "crops": [
+    "driver",
+    "full"
+   ]
+  },
+  "driver_tshirt_color": {
+   "classes": [
+    "BLACK",
+    "WHITE"
+   ],
+   "crops": [
+    "driver",
+    "full"
+   ]
+  },
+  "driver_emotion": {
+   "classes": [
+    "HAPPY",
+    "SERIOUS"
+   ],
+   "crops": [
+    "driver",
+    "full"
+   ]
+  },
+  "driver_phone": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "driver",
+    "driver_phone",
+    "full"
+   ]
+  },
+  "driver_safety_belt": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "driver",
+    "full"
+   ]
+  },
+  "passenger_codriver": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "codriver",
+    "full"
+   ]
+  },
+  "passenger_codriver_gender": {
+   "classes": [
+    "FEMALE",
+    "MALE"
+   ],
+   "crops": [
+    "codriver",
+    "full"
+   ]
+  },
+  "passenger_codriver_tshirt_color": {
+   "classes": [
+    "BLACK",
+    "WHITE"
+   ],
+   "crops": [
+    "codriver",
+    "full"
+   ]
+  },
+  "passenger_codriver_emotion": {
+   "classes": [
+    "HAPPY",
+    "SERIOUS"
+   ],
+   "crops": [
+    "codriver",
+    "full"
+   ]
+  },
+  "codriver_safety_belt": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "codriver",
+    "full"
+   ]
+  },
+  "passenger_rear_seat_left": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "rear_left",
+    "full"
+   ]
+  },
+  "passenger_rear_left_gender": {
+   "classes": [
+    "FEMALE",
+    "MALE"
+   ],
+   "crops": [
+    "rear_left",
+    "full"
+   ]
+  },
+  "passenger_rear_left_tshirt_color": {
+   "classes": [
+    "BLACK",
+    "WHITE"
+   ],
+   "crops": [
+    "rear_left",
+    "full"
+   ]
+  },
+  "passenger_rear_left_emotion": {
+   "classes": [
+    "HAPPY",
+    "SERIOUS"
+   ],
+   "crops": [
+    "rear_left",
+    "full"
+   ]
+  },
+  "passenger_rear_left_safety_belt": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "rear_left",
+    "full"
+   ]
+  },
+  "passenger_rear_seat_right": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "rear_right",
+    "full"
+   ]
+  },
+  "passenger_rear_right_gender": {
+   "classes": [
+    "FEMALE",
+    "MALE"
+   ],
+   "crops": [
+    "rear_right",
+    "full"
+   ]
+  },
+  "passenger_rear_right_tshirt_color": {
+   "classes": [
+    "BLACK",
+    "WHITE"
+   ],
+   "crops": [
+    "rear_right",
+    "full"
+   ]
+  },
+  "passenger_rear_right_emotion": {
+   "classes": [
+    "HAPPY",
+    "SERIOUS"
+   ],
+   "crops": [
+    "rear_right",
+    "full"
+   ]
+  },
+  "passenger_rear_right_safety_belt": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "rear_right",
+    "full"
+   ]
+  },
+  "phone_codriver_seat": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "front_objects",
+    "codriver",
+    "full"
+   ]
+  },
+  "phone_codriver_seat_color": {
+   "classes": [
+    "BLACK",
+    "WHITE"
+   ],
+   "crops": [
+    "front_objects",
+    "codriver",
+    "full"
+   ]
+  },
+  "colabottle_codriver_seat": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "front_objects",
+    "codriver",
+    "full"
+   ]
+  },
+  "colacan_codriver_seat": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "front_objects",
+    "codriver",
+    "full"
+   ]
+  },
+  "suitcase": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "suitcase",
+    "rear_left",
+    "rear_right",
+    "codriver",
+    "full"
+   ]
+  },
+  "suitcase_color": {
+   "classes": [
+    "ANTRACITE",
+    "YELLOW"
+   ],
+   "crops": [
+    "suitcase",
+    "rear_left",
+    "rear_right",
+    "codriver",
+    "full"
+   ]
+  },
+  "suitcase_location": {
+   "classes": [
+    "CO_DRIVER_SEAT",
+    "REAR_SEAT"
+   ],
+   "crops": [
+    "suitcase",
+    "rear_left",
+    "rear_right",
+    "codriver",
+    "full"
+   ]
+  },
+  "suitcase_pose": {
+   "classes": [
+    "FLAT",
+    "UPWARDS"
+   ],
+   "crops": [
+    "suitcase",
+    "rear_left",
+    "rear_right",
+    "codriver",
+    "full"
+   ]
+  },
+  "baby_seat": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "codriver",
+    "full"
+   ]
+  },
+  "baby_seat_orientation": {
+   "classes": [
+    "FRONT_FACING",
+    "REAR_FACING"
+   ],
+   "crops": [
+    "codriver",
+    "full"
+   ]
+  },
+  "baby": {
+   "classes": [
+    "NO",
+    "YES"
+   ],
+   "crops": [
+    "codriver",
+    "full"
+   ]
+  }
+ }
+}

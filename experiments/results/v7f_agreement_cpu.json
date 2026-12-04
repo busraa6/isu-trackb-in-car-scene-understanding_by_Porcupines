@@ -1,0 +1,26 @@
+{
+ "real": {
+  "images": 30,
+  "answers_differing": 0,
+  "max_rel_feature_diff": 6.478895215877856e-07,
+  "emotion_images": 30,
+  "max_emotion_score_diff": 9.387731552124023e-07,
+  "min_head_margin_v6": 0.037289589643478394
+ },
+ "paired_syn": {
+  "images": 30,
+  "answers_differing": 0,
+  "max_rel_feature_diff": 7.746976393718796e-07,
+  "emotion_images": 30,
+  "max_emotion_score_diff": 2.384185791015625e-07,
+  "min_head_margin_v6": 0.013558119535446167
+ },
+ "val_syn": {
+  "images": 146,
+  "answers_differing": 0,
+  "max_rel_feature_diff": 3.1905526611808455e-06,
+  "emotion_images": 30,
+  "max_emotion_score_diff": 2.384185791015625e-07,
+  "min_head_margin_v6": 0.0023138076066970825
+ }
+}

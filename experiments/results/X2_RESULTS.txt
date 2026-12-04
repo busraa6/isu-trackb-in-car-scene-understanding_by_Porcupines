@@ -1,0 +1,83 @@
+X2 - WHICH FROZEN IMAGE ENCODER WORKS BEST ON REAL PHOTOS?
+Run 4-5 Nov 2026 on local CPU. Script: experiments/x2_encoders.py
+Raw numbers: experiments/results/x2_encoders.json   Logs: experiments/x2.log, x2_run2.log
+=====================================================================================
+
+SETUP
+  Same as the E1 baseline / our X1, only the encoder changes:
+  8 fixed crops -> frozen encoder -> [global token, mean of patch tokens] per crop
+  -> one logistic regression per feature ("mapped" crops). Encoders are NOT trained.
+  Training set: the same fixed random 1,200 of the 4,784 train_syn images for every encoder
+  (CPU time). Control: DINOv2-small on 1,200 vs all 4,784 = 92.1 vs 92.9 on E1-R, so the
+  subset costs < 1 point and the comparison is fair.
+  Scores: "real" = synthetic-only model on the 30 real photos; "E1-R" = real photos also in
+  training (x20 weight), 5-fold grouped CV; 1 answer = 0.21 points, < ~1.5 points is noise.
+
+OVERALL
+  Encoder          Real (syn-only)  +mean shift  Real E1-R (CV)  Scenes 100%  val_syn  paired_syn  CPU s/img*
+  dinov2_small         71.3%          81.0%         92.1%          7/30      99.4%     94.6%      ~0.6
+  clip_b16             82.2%          78.0%         91.4%          9/30      99.6%     95.2%      2.3
+  siglip2_b16          81.4%          82.6%         93.3%         11/30      99.7%     94.1%      2.5
+  dinov2_base          84.3%          81.6%         92.3%          8/30      99.7%     95.4%      2.1
+  dinov3_s16           76.4%          82.4%         93.3%         11/30      99.6%     95.6%      0.5
+  dinov3_b16           85.4%          85.2%         94.4%  BEST   12/30      99.8%     96.7%      1.5
+  dinov2_large         84.9%          83.5%         94.4%   (tie)  -         99.8%     96.9%      ~6
+                       -> same as DINOv3-base but 3x bigger and ~4x slower -> not chosen
+  * 8 crops per image, laptop CPU; on the L40S GPU all of these are a few ms.
+
+  - DINOv3-base is the best encoder on every real-photo measure: +14 points synthetic-only,
+    +2.3 points with real photos (about 11 answers), and also best on the synthetic twins
+    of the real scenes (96.7%) -> it closes part of the sim-to-real gap, not just luck on real.
+  - Bigger/newer encoders help a lot when NO real photos are used (71 -> 82-85%), so they are
+    our insurance if the hidden real photos come from another place/camera.
+  - With real photos in training all encoders land at 91-94%: real data matters more than
+    the encoder, but the encoder still adds ~2 points.
+  - The feature mean shift  only helps weak encoders (DINOv2-small, DINOv3-small);
+    on strong encoders it does nothing or hurts -> drop it once we switch encoders.
+  - DINOv3-small is interesting for speed: same E1-R score as SigLIP2 at 1/5 of the CPU time.
+
+PER FEATURE, E1-R (real photos in training), %
+  feature                     dv2_s   clip  siglip2  dv2_b  dv3_s  dv3_b
+  driver_emotion               63.3   63.3    76.7   63.3   66.7   63.3
+  driver_safety_belt           73.3   73.3    80.0   73.3   86.7   83.3
+  driver_phone                 86.7   90.0    83.3   90.0   90.0   90.0
+  driver_gender                93.3  100.0   100.0  100.0   96.7  100.0
+  driver_tshirt_color         100.0  100.0   100.0   93.3  100.0  100.0
+  phone_codriver_seat_color    60.0  100.0   100.0   60.0  100.0  100.0
+  suitcase                     86.7   90.0    93.3   90.0   90.0  100.0
+  suitcase_color               93.3   80.0    86.7   86.7   86.7   86.7
+  suitcase_pose                86.7   53.3    66.7   86.7   66.7   86.7
+  baby_seat_orientation       100.0   94.7   100.0  100.0  100.0  100.0
+  (all other scored features are 90-100% for every encoder)
+
+  - No encoder fixes driver emotion (best 77%, SigLIP2) or is perfect on the belt (best 87%).
+    These need more pixels on the face/belt -> X3 (high-resolution driver crops).
+  - Different encoders win different features (SigLIP2: emotion; DINOv3: belt, suitcase;
+    CLIP/SigLIP language-trained models: colours). This supports the per-feature modular idea.
+    CAUTION: picking the best encoder per feature from THIS table would overfit the 30 real
+    photos. The choice must be made inside the cross-validation (nested), or by combining
+    encoders (concatenating DINOv3-base + SigLIP2 features) and letting the classifier decide.
+
+X2b - TWO ENCODERS COMBINED (features concatenated, same probe, same CV)
+  Script experiments/x2b_combine.py, numbers in results/x2b_combine.json
+  Combination              Real (syn-only)  Real E1-R (CV)  Scenes 100%  paired_syn
+  dinov3_b16 alone             85.4%           94.4%          12/30        96.7%
+  dinov3_b16 + siglip2_b16     84.9%           93.7%          11/30        95.2%
+  dinov3_b16 + clip_b16        87.7%           93.9%          12/30        96.0%
+  dinov3_b16 + dinov3_s16      88.1%           94.4%          11/30        96.2%
+
+  - With real photos in training, no combination beats DINOv3-base alone. Combining only helps
+    a little when NO real photos are used (+2-3 points), at twice the compute.
+  - The combined classifier does NOT take SigLIP2's emotion skill (77% alone -> 70% combined):
+    with 1,200 synthetic + 24 real training images and twice as many inputs, the logistic
+    regression cannot tell which encoder to trust for which feature.
+  - Only remaining use of combining: insurance for real photos from an unseen place (no real
+    training data), which we can decide on later.
+
+DECISION / NEXT
+  1. New default encoder: DINOv3-base alone (replaces DINOv2-small). No combination.
+  2. Driver emotion and belt need a different fix than a better/combined encoder:
+     X3 = high-resolution driver face / belt / hand crops from the 1920x1080 real photo
+     (today the whole driver is squeezed into one 224x224 crop, the face is ~40 px).
+  3. Before the final system: re-extract DINOv3-base on all 4,784 train images (GPU, minutes).
+  4. Later (GPU, Kaggle/Colab): fine-tune DINOv3-base (E4).

@@ -1,0 +1,195 @@
+{
+ "counts": {
+  "A0": {
+   "driver_gender": {
+    "garage": 30,
+    "real": 30,
+    "val_syn": 146
+   },
+   "driver_tshirt_color": {
+    "garage": 30,
+    "real": 30,
+    "val_syn": 146
+   },
+   "driver_emotion": {
+    "garage": 28,
+    "real": 22,
+    "val_syn": 146
+   },
+   "driver_phone": {
+    "garage": 16,
+    "real": 27,
+    "val_syn": 146
+   },
+   "driver_safety_belt": {
+    "garage": 30,
+    "real": 28,
+    "val_syn": 146
+   }
+  },
+  "A": {
+   "driver_gender": {
+    "garage": 30,
+    "real": 30,
+    "val_syn": 146
+   },
+   "driver_tshirt_color": {
+    "garage": 30,
+    "real": 30,
+    "val_syn": 146
+   },
+   "driver_emotion": {
+    "garage": 30,
+    "real": 22,
+    "val_syn": 146
+   },
+   "driver_phone": {
+    "garage": 30,
+    "real": 27,
+    "val_syn": 146
+   },
+   "driver_safety_belt": {
+    "garage": 30,
+    "real": 28,
+    "val_syn": 146
+   }
+  },
+  "B": {
+   "driver_gender": {
+    "garage": 30,
+    "real": 30,
+    "val_syn": 146
+   },
+   "driver_tshirt_color": {
+    "garage": 30,
+    "real": 30,
+    "val_syn": 146
+   },
+   "driver_emotion": {
+    "garage": 30,
+    "real": 22,
+    "val_syn": 146
+   },
+   "driver_phone": {
+    "garage": 30,
+    "real": 27,
+    "val_syn": 146
+   },
+   "driver_safety_belt": {
+    "garage": 30,
+    "real": 28,
+    "val_syn": 146
+   }
+  },
+  "C": {
+   "driver_gender": {
+    "garage": 30,
+    "real": 30,
+    "val_syn": 0
+   },
+   "driver_tshirt_color": {
+    "garage": 30,
+    "real": 30,
+    "val_syn": 0
+   },
+   "driver_emotion": {
+    "garage": 29,
+    "real": 19,
+    "val_syn": 0
+   },
+   "driver_phone": {
+    "garage": 30,
+    "real": 27,
+    "val_syn": 0
+   },
+   "driver_safety_belt": {
+    "garage": 29,
+    "real": 28,
+    "val_syn": 0
+   }
+  }
+ },
+ "wrong": {
+  "A0": [
+   "sample_00014 driver_emotion pred HAPPY true SERIOUS",
+   "sample_00003_sim driver_emotion pred SERIOUS true HAPPY",
+   "sample_00003 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00004 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00007 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00028 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00015_sim driver_emotion pred SERIOUS true HAPPY",
+   "sample_00002 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00005 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00029 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00001_sim driver_phone pred NO true YES",
+   "sample_00014_sim driver_phone pred NO true YES",
+   "sample_00026_sim driver_phone pred NO true YES",
+   "sample_00000 driver_phone pred YES true NO",
+   "sample_00003_sim driver_phone pred NO true YES",
+   "sample_00004_sim driver_phone pred NO true YES",
+   "sample_00007_sim driver_phone pred NO true YES",
+   "sample_00008_sim driver_phone pred NO true YES",
+   "sample_00015_sim driver_phone pred NO true YES",
+   "sample_00002_sim driver_phone pred NO true YES",
+   "sample_00005_sim driver_phone pred NO true YES",
+   "sample_00023_sim driver_phone pred NO true YES",
+   "sample_00029 driver_phone pred YES true NO",
+   "sample_00016_sim driver_phone pred NO true YES",
+   "sample_00022_sim driver_phone pred NO true YES",
+   "sample_00024_sim driver_phone pred NO true YES",
+   "sample_00021 driver_phone pred YES true NO",
+   "sample_00001 driver_safety_belt pred NO true YES",
+   "sample_00020 driver_safety_belt pred NO true YES"
+  ],
+  "A": [
+   "sample_00014 driver_emotion pred HAPPY true SERIOUS",
+   "sample_00003 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00004 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00007 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00028 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00002 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00005 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00029 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00000 driver_phone pred YES true NO",
+   "sample_00029 driver_phone pred YES true NO",
+   "sample_00021 driver_phone pred YES true NO",
+   "sample_00001 driver_safety_belt pred NO true YES",
+   "sample_00020 driver_safety_belt pred NO true YES"
+  ],
+  "B": [
+   "sample_00014 driver_emotion pred HAPPY true SERIOUS",
+   "sample_00003 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00004 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00007 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00028 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00002 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00005 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00029 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00000 driver_phone pred YES true NO",
+   "sample_00029 driver_phone pred YES true NO",
+   "sample_00021 driver_phone pred YES true NO",
+   "sample_00001 driver_safety_belt pred NO true YES",
+   "sample_00020 driver_safety_belt pred NO true YES"
+  ],
+  "C": [
+   "sample_00001 driver_emotion pred HAPPY true SERIOUS",
+   "sample_00014 driver_emotion pred HAPPY true SERIOUS",
+   "sample_00007_sim driver_emotion pred SERIOUS true HAPPY",
+   "sample_00003 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00004 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00007 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00028 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00015 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00002 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00005 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00029 driver_emotion pred SERIOUS true HAPPY",
+   "sample_00024 driver_emotion pred HAPPY true SERIOUS",
+   "sample_00000 driver_phone pred YES true NO",
+   "sample_00029 driver_phone pred YES true NO",
+   "sample_00021 driver_phone pred YES true NO",
+   "sample_00001 driver_safety_belt pred NO true YES",
+   "sample_00020_sim driver_safety_belt pred NO true YES",
+   "sample_00020 driver_safety_belt pred NO true YES"
+  ]
+ }
+}

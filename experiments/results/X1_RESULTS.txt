@@ -1,0 +1,84 @@
+X1 - REAL-TO-SIM PREPROCESSING ("make real photos look synthetic")
+Run 2026-11-04 on local CPU. Script: experiments/x1_real2sim.py, log: experiments/x1_chain.log
+Raw numbers: experiments/results/x1_part_a_b.json, x1_part_c.json
+Example images (one real photo through every filter): experiments/results/x1_examples/
+=====================================================================================
+
+SETUP
+  Model = the E1 baseline (8 fixed crops + frozen DINOv2-small + per-feature logistic regression).
+  Each real photo is resized to 960x540, then passed through a filter, then the same model.
+  Filter statistics (colour histograms) come from 300 synthetic TRAINING images only.
+  30 real photos have 478 scored answers -> 1 answer = 0.21 points. Differences under
+  ~1.5 points (7 answers) are noise.
+  Sanity check: our "none" run reproduces E1 exactly (72.4% real, 92.9% E1-R).
+
+PART A - synthetic-only model, filter at test time (no real labels used)
+  Filter                  Real acc   + feature mean shift   val_syn (if filter applied to synthetic too)
+  none (baseline)          72.4%          80.3%                 99.9%
+  hist_match               76.8%  best    81.2%                 99.4%
+  nlm_denoise              74.3%          81.2%                 96.0%
+  lab_match+nlm            72.0%          81.0%                   -
+  lab_match                71.3%          79.7%                 99.1%
+  gauss_s1                 70.9%          78.9%                 97.8%
+  hist_match+bilateral     70.7%          80.8%                   -
+  gauss_s2 / down2_up      69.9%          79.1%                   -
+  bilateral                69.7%          79.3%                 94.4%
+  lab_match+bilateral      68.2%          77.4%                 94.8%
+  median5                  67.2%          79.5%                   -
+  edge_preserving          65.9%          77.2%                   -
+  bilateral_x3             63.0%          79.1%                   -
+  stylization              62.6%          72.8%                   -
+
+  - Smoothing makes things WORSE (gaussian, median, bilateral, stylization: -3 to -10 points).
+    It wipes out thin details (belts, phones, faces) that the model needs.
+  - Colour histogram matching to synthetic is the only clear winner: +4.4 points.
+    In the example images it makes the black t-shirt look black (not grey), and
+    driver_tshirt_color goes 53% -> 83%, driver_gender 63% -> 80%, baby-seat orientation
+    79% -> 95%.
+  - The feature mean shift  is stronger than any filter (+8 points), and
+    filter + mean shift adds only +0.9 on top. So filter and mean shift fix the SAME thing
+    (global colour/brightness gap), not two different things.
+
+PART C - with real photos in training (E1-R, real x20 weight, 5-fold grouped CV)
+  Filter            Real acc (CV)   Scenes fully correct
+  none               92.9%           8/30
+  nlm_denoise        93.7%          11/30
+  lab_match+nlm      93.3%          10/30
+  hist_match         90.8%           6/30
+
+  - Once real photos are in training, filters do not matter any more: all differences are
+    within noise (+0.8 / +0.4 / -2.1 points = +4 / +2 / -10 answers).
+  - hist_match, the best filter WITHOUT real data, is the worst WITH real data.
+
+PER FEATURE (real photos, %)          E1 none  E1 hist  E1+mshift  E1-R none  E1-R nlm
+  driver_emotion                        60.0     60.0     56.7       63.3      63.3   <- still weak
+  driver_safety_belt                    63.3     53.3     56.7       76.7      83.3   <- still weak
+  driver_phone                          56.7     60.0     53.3       86.7      86.7   <- still weak
+  suitcase_pose                         66.7     73.3     73.3       86.7      73.3
+  colabottle_codriver_seat              86.7     86.7     86.7       90.0      90.0
+  suitcase                              86.7     73.3     90.0       90.0      96.7
+  suitcase_color                        73.3     80.0     93.3       93.3      93.3
+  driver_gender                         63.3     80.0     86.7       93.3     100.0
+  driver_tshirt_color                   53.3     83.3     96.7      100.0     100.0
+  passenger_rear_seat_left              20.0     20.0     43.3      100.0     100.0
+  passenger_rear_seat_right             40.0     50.0     60.0      100.0     100.0
+  baby_seat_orientation                 78.9     94.7     89.5      100.0     100.0
+  phone_codriver_seat_color             60.0     60.0     60.0      100.0     100.0
+  (baby, baby_seat, colacan, phone_codriver_seat, passenger_codriver, suitcase_location:
+   97-100% in E1-R)
+  Only 19 of 31 features have a real label on these 30 photos (no passengers in real).
+
+CONCLUSIONS
+  1. No global real-to-sim filter goes into the main system. With real training data it
+     brings nothing; without real data, the feature mean shift is better and cheaper.
+  2. Keep hist_match + mean shift as a FALLBACK in case the hidden test has real photos
+     from a different place/camera where our 30 real photos do not help.
+  3. The real-photo problem left after E1-R is 3 driver features: emotion (63%),
+     safety belt (77%), phone (87%). These are small, thin or subtle things -> they need
+     MORE PIXELS (higher-resolution driver/face/hand/belt crops, better encoder), not filters.
+     nlm_denoise gave belt 77 -> 83 (2 photos), maybe worth a try on the belt crop only.
+  4. Next experiments, in this order:
+     X2 encoder sweep (DINOv2-base/large, SigLIP2, DINOv3) - frozen, same probe, E1-R CV
+     X3 high-res driver crops from the full 1920x1080 real photo (face, hands, belt)
+     X4 COCO-YOLO zero-shot for driver phone / suitcase / persons
+     X5 Qwen3-VL zero-shot only on the driver emotion/belt/phone questions

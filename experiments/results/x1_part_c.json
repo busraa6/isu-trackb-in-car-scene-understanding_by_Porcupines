@@ -1,0 +1,102 @@
+{
+ "none": {
+  "real_acc_cv": 0.9288702928870293,
+  "real_exact_cv": 0.26666666666666666,
+  "real_per_feature_cv": {
+   "baby": 1.0,
+   "baby_seat": 1.0,
+   "baby_seat_orientation": 1.0,
+   "colabottle_codriver_seat": 0.9,
+   "colacan_codriver_seat": 0.9666666666666667,
+   "driver_emotion": 0.6333333333333333,
+   "driver_gender": 0.9333333333333333,
+   "driver_phone": 0.8666666666666667,
+   "driver_safety_belt": 0.7666666666666667,
+   "driver_tshirt_color": 1.0,
+   "passenger_codriver": 1.0,
+   "passenger_rear_seat_left": 1.0,
+   "passenger_rear_seat_right": 1.0,
+   "phone_codriver_seat": 1.0,
+   "phone_codriver_seat_color": 1.0,
+   "suitcase": 0.9,
+   "suitcase_color": 0.9333333333333333,
+   "suitcase_location": 1.0,
+   "suitcase_pose": 0.8666666666666667
+  }
+ },
+ "hist_match": {
+  "real_acc_cv": 0.9079497907949791,
+  "real_exact_cv": 0.2,
+  "real_per_feature_cv": {
+   "baby": 1.0,
+   "baby_seat": 1.0,
+   "baby_seat_orientation": 1.0,
+   "colabottle_codriver_seat": 0.9,
+   "colacan_codriver_seat": 0.9333333333333333,
+   "driver_emotion": 0.5,
+   "driver_gender": 0.9333333333333333,
+   "driver_phone": 0.9,
+   "driver_safety_belt": 0.7,
+   "driver_tshirt_color": 0.9666666666666667,
+   "passenger_codriver": 1.0,
+   "passenger_rear_seat_left": 1.0,
+   "passenger_rear_seat_right": 1.0,
+   "phone_codriver_seat": 0.9666666666666667,
+   "phone_codriver_seat_color": 1.0,
+   "suitcase": 0.8666666666666667,
+   "suitcase_color": 0.9333333333333333,
+   "suitcase_location": 1.0,
+   "suitcase_pose": 0.8
+  }
+ },
+ "nlm_denoise": {
+  "real_acc_cv": 0.9372384937238494,
+  "real_exact_cv": 0.36666666666666664,
+  "real_per_feature_cv": {
+   "baby": 1.0,
+   "baby_seat": 1.0,
+   "baby_seat_orientation": 1.0,
+   "colabottle_codriver_seat": 0.9,
+   "colacan_codriver_seat": 0.9666666666666667,
+   "driver_emotion": 0.6333333333333333,
+   "driver_gender": 1.0,
+   "driver_phone": 0.8666666666666667,
+   "driver_safety_belt": 0.8333333333333334,
+   "driver_tshirt_color": 1.0,
+   "passenger_codriver": 1.0,
+   "passenger_rear_seat_left": 1.0,
+   "passenger_rear_seat_right": 1.0,
+   "phone_codriver_seat": 1.0,
+   "phone_codriver_seat_color": 1.0,
+   "suitcase": 0.9666666666666667,
+   "suitcase_color": 0.9333333333333333,
+   "suitcase_location": 1.0,
+   "suitcase_pose": 0.7333333333333333
+  }
+ },
+ "lab_match+nlm": {
+  "real_acc_cv": 0.9330543933054394,
+  "real_exact_cv": 0.3333333333333333,
+  "real_per_feature_cv": {
+   "baby": 1.0,
+   "baby_seat": 1.0,
+   "baby_seat_orientation": 1.0,
+   "colabottle_codriver_seat": 0.9,
+   "colacan_codriver_seat": 0.9666666666666667,
+   "driver_emotion": 0.6666666666666666,
+   "driver_gender": 0.9666666666666667,
+   "driver_phone": 0.8666666666666667,
+   "driver_safety_belt": 0.8666666666666667,
+   "driver_tshirt_color": 1.0,
+   "passenger_codriver": 1.0,
+   "passenger_rear_seat_left": 1.0,
+   "passenger_rear_seat_right": 1.0,
+   "phone_codriver_seat": 1.0,
+   "phone_codriver_seat_color": 0.8,
+   "suitcase": 0.9,
+   "suitcase_color": 0.8,
+   "suitcase_location": 1.0,
+   "suitcase_pose": 0.8666666666666667
+  }
+ }
+}

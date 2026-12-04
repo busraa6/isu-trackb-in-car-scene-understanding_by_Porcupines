@@ -1,0 +1,57 @@
+{
+ "tarih": "2026-11-03",
+ "not": "E1 = yalnız train_syn; E1-R = train_syn + 30 gerçek (ağırlık 20), gerçek 5 katlı CV kat dışı; GA = 30 görüntü bootstrap (3000). CPU, 4 thread.",
+ "sonuclar": {
+  "dinov2_small": {
+   "boyut_MB": 88,
+   "cpu_s_goruntu": 0.18,
+   "E1_gercek": 0.7238,
+   "E1_sentetik": 0.9993,
+   "E1_esli_sentetik": 0.9477,
+   "E1R_gercek": 0.9289,
+   "E1R_GA": [
+    0.906,
+    0.95
+   ],
+   "tahmini_test": 0.9962
+  },
+  "dinov2_base": {
+   "boyut_MB": 346,
+   "cpu_s_goruntu": 0.47,
+   "E1_gercek": 0.8515,
+   "E1_sentetik": 0.9993,
+   "E1_esli_sentetik": 0.9477,
+   "E1R_gercek": 0.9351,
+   "E1R_GA": [
+    0.909,
+    0.958
+   ],
+   "tahmini_test": 0.9965
+  },
+  "siglip_base": {
+   "boyut_MB": 813,
+   "cpu_s_goruntu": 0.42,
+   "E1_gercek": 0.8013,
+   "E1_sentetik": 0.9974,
+   "E1_esli_sentetik": 0.9623,
+   "E1R_gercek": 0.9372,
+   "E1R_GA": [
+    0.911,
+    0.96
+   ],
+   "tahmini_test": 0.9947
+  },
+  "dinov2_base+siglip_base": {
+   "boyut_MB": 1159,
+   "cpu_s_goruntu": 0.89,
+   "E1_gercek": 0.8389,
+   "E1_sentetik": 0.9997,
+   "E1R_gercek": 0.9456,
+   "E1R_GA": [
+    0.924,
+    0.966
+   ],
+   "tahmini_test": 0.9973
+  }
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "sets": {
+  "syn_pool": {
+   "answers": 102659,
+   "errors_v5": 15,
+   "errors_cand": 1,
+   "fixed": 15,
+   "broken": 1,
+   "acc_v5": 0.9998538851927254,
+   "acc_cand": 0.9999902590128483
+  },
+  "paired_syn": {
+   "answers": 478,
+   "errors_v5": 0,
+   "errors_cand": 0,
+   "fixed": 0,
+   "broken": 0,
+   "acc_v5": 1.0,
+   "acc_cand": 1.0
+  },
+  "real": {
+   "answers": 478,
+   "errors_v5": 16,
+   "errors_cand": 9,
+   "fixed": 7,
+   "broken": 0,
+   "acc_v5": 0.9665271966527197,
+   "acc_cand": 0.9811715481171548
+  }
+ },
+ "per_feature": {
+  "syn_pool": {
+   "passenger_rear_right_emotion": {
+    "errors_v5": 15,
+    "errors_cand": 1
+   }
+  },
+  "paired_syn": {},
+  "real": {
+   "colabottle_codriver_seat": {
+    "errors_v5": 3,
+    "errors_cand": 1
+   },
+   "driver_emotion": {
+    "errors_v5": 5,
+    "errors_cand": 3
+   },
+   "driver_phone": {
+    "errors_v5": 3,
+    "errors_cand": 3
+   },
+   "driver_safety_belt": {
+    "errors_v5": 2,
+    "errors_cand": 1
+   },
+   "suitcase_color": {
+    "errors_v5": 1,
+    "errors_cand": 0
+   },
+   "suitcase_pose": {
+    "errors_v5": 2,
+    "errors_cand": 1
+   }
+  }
+ },
+ "perturbations": {
+  "blur_r2": {
+   "v5": 0.9963600264725347,
+   "cand": 0.999669093315685
+  },
+  "bright_1.4": {
+   "v5": 1.0,
+   "cand": 1.0
+  },
+  "contrast_0.6": {
+   "v5": 1.0,
+   "cand": 1.0
+  },
+  "dark_0.6": {
+   "v5": 0.999669093315685,
+   "cand": 1.0
+  },
+  "desat_0.5": {
+   "v5": 0.999669093315685,
+   "cand": 1.0
+  },
+  "jpeg_q20": {
+   "v5": 0.9761747187293184,
+   "cand": 0.9940436796823295
+  },
+  "noise_s10": {
+   "v5": 0.9950363997352747,
+   "cand": 1.0
+  },
+  "rotate_3deg": {
+   "v5": 0.999669093315685,
+   "cand": 1.0
+  },
+  "shift_x10": {
+   "v5": 0.999669093315685,
+   "cand": 1.0
+  },
+  "shift_x20": {
+   "v5": 0.99867637326274,
+   "cand": 0.999669093315685
+  },
+  "shift_xy40": {
+   "v5": 0.9741892786234282,
+   "cand": 0.9844473858371939
+  },
+  "shift_y20": {
+   "v5": 0.999669093315685,
+   "cand": 1.0
+  },
+  "warm_wb": {
+   "v5": 0.999669093315685,
+   "cand": 1.0
+  },
+  "zoom_1.10": {
+   "v5": 0.999007279947055,
+   "cand": 0.999669093315685
+  },
+  "mean": {
+   "v5": 0.995532759761747,
+   "cand": 0.9983927389618985
+  }
+ },
+ "criteria": {
+  "real: errors <= v5": true,
+  "synthetic pool: errors <= v5": true,
+  "paired_syn: accuracy >= v5 - 0.5 points": true,
+  "perturbed val_syn: mean accuracy >= v5 - 0.1 points": true
+ },
+ "result": "PASS"
+}

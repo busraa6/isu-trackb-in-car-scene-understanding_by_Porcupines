@@ -1,0 +1,166 @@
+{
+ "A_passenger_cv": {
+  "v3_crops": {
+   "passenger_rear_right_emotion": {
+    "errors": 71,
+    "n": 2440
+   },
+   "passenger_rear_right_gender": {
+    "errors": 1,
+    "n": 2440
+   },
+   "passenger_rear_right_safety_belt": {
+    "errors": 15,
+    "n": 2440
+   },
+   "passenger_rear_right_tshirt_color": {
+    "errors": 2,
+    "n": 2440
+   },
+   "passenger_rear_left_emotion": {
+    "errors": 5,
+    "n": 2505
+   },
+   "passenger_rear_left_gender": {
+    "errors": 0,
+    "n": 2505
+   },
+   "passenger_rear_left_safety_belt": {
+    "errors": 0,
+    "n": 2505
+   },
+   "passenger_rear_left_tshirt_color": {
+    "errors": 0,
+    "n": 2505
+   },
+   "passenger_codriver_emotion": {
+    "errors": 6,
+    "n": 1295
+   },
+   "passenger_codriver_gender": {
+    "errors": 0,
+    "n": 1295
+   }
+  },
+  "v5_crops": {
+   "passenger_rear_right_emotion": {
+    "errors": 5,
+    "n": 2440
+   },
+   "passenger_rear_right_gender": {
+    "errors": 0,
+    "n": 2440
+   },
+   "passenger_rear_right_safety_belt": {
+    "errors": 1,
+    "n": 2440
+   },
+   "passenger_rear_right_tshirt_color": {
+    "errors": 0,
+    "n": 2440
+   },
+   "passenger_rear_left_emotion": {
+    "errors": 0,
+    "n": 2505
+   },
+   "passenger_rear_left_gender": {
+    "errors": 0,
+    "n": 2505
+   },
+   "passenger_rear_left_safety_belt": {
+    "errors": 0,
+    "n": 2505
+   },
+   "passenger_rear_left_tshirt_color": {
+    "errors": 0,
+    "n": 2505
+   },
+   "passenger_codriver_emotion": {
+    "errors": 0,
+    "n": 1295
+   },
+   "passenger_codriver_gender": {
+    "errors": 0,
+    "n": 1295
+   }
+  }
+ },
+ "B_comparison": {
+  "val_syn clean": {
+   "v3": 0.9983454665784249,
+   "H5": 1.0
+  },
+  "paired_syn": {
+   "v3": 0.9686192468619247,
+   "H5": 0.9686192468619247
+  },
+  "val_syn shift_x10": {
+   "v3": 0.99933818663137,
+   "H5": 1.0
+  },
+  "val_syn shift_x20": {
+   "v3": 0.9973527465254798,
+   "H5": 0.999007279947055
+  },
+  "val_syn shift_y20": {
+   "v3": 0.9956982131039047,
+   "H5": 1.0
+  },
+  "val_syn shift_xy40": {
+   "v3": 0.9692256783587029,
+   "H5": 0.971542025148908
+  },
+  "val_syn zoom_1.10": {
+   "v3": 0.9966909331568498,
+   "H5": 0.999669093315685
+  },
+  "val_syn rotate_3deg": {
+   "v3": 0.9980145598941098,
+   "H5": 1.0
+  },
+  "val_syn dark_0.6": {
+   "v3": 0.99867637326274,
+   "H5": 0.999669093315685
+  },
+  "val_syn bright_1.4": {
+   "v3": 0.99867637326274,
+   "H5": 1.0
+  },
+  "val_syn contrast_0.6": {
+   "v3": 0.999007279947055,
+   "H5": 0.999669093315685
+  },
+  "val_syn warm_wb": {
+   "v3": 0.9953673064195897,
+   "H5": 1.0
+  },
+  "val_syn desat_0.5": {
+   "v3": 0.99867637326274,
+   "H5": 0.99933818663137
+  },
+  "val_syn blur_r2": {
+   "v3": 0.9900727994705493,
+   "H5": 0.9970218398411648
+  },
+  "val_syn noise_s10": {
+   "v3": 0.9907346128391793,
+   "H5": 0.9960291197882197
+  },
+  "val_syn jpeg_q20": {
+   "v3": 0.9530112508272667,
+   "H5": 0.9748510919920582
+  },
+  "mean perturbed": {
+   "v3": 0.9914673347830198,
+   "H5": 0.9954854873782736
+  }
+ },
+ "criteria": {
+  "A: passenger faces reduce the synthetic CV errors": true,
+  "B: clean val_syn >= v3 - 0.1 points": true,
+  "B: mean perturbed >= v3 - 0.1 points": true,
+  "B: paired_syn >= v3 - 0.5 points (30 scenes)": true
+ },
+ "result": "PASS",
+ "note": "Colab Tesla T4 run of scripts/build_submission_v5.py on 2026-11-07 (keys renamed to English; values unchanged)"
+}

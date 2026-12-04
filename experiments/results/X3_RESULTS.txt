@@ -1,0 +1,50 @@
+X3 - TIGHTER, HIGHER-RESOLUTION DRIVER CROPS (face / torso / lap)
+Run 5 Nov 2026 on local CPU. Script: experiments/x3_driver_crops.py, log experiments/x3.log
+Raw numbers: experiments/results/x3_driver_crops.json. Boxes drawn on 12 images: results/x3_crops.jpg
+=====================================================================================
+
+WHY
+  The whole driver (338x436 px at 960x540) was squeezed into one 224x224 crop -> face ~40 px.
+  A contact sheet of real vs synthetic drivers also showed:
+   - real drivers lean forward and look down (face lower and smaller than in synthetic);
+   - synthetic drivers ALWAYS hold the phone at the ear; real drivers often hold it in the lap,
+     where no crop was looking.
+
+SETUP
+  Encoder DINOv3-base (X2 winner), same 1,200 synthetic train images, same probe and CV.
+  3 extra fixed crops (960x540 coordinates; real photos cropped from the 1920x1080 original):
+    face  (570, 90, 810, 330)   -> driver_emotion, driver_gender
+    torso (500, 200, 800, 470)  -> driver_safety_belt, driver_tshirt_color
+    lap   (560, 330, 880, 540)  -> driver_phone (plus face and the old phone crop)
+  Each crop resized to 224x224 or 448x448. Only the 5 driver features get the new crops.
+
+RESULTS (30 real photos; 1 answer = 0.21 points)
+                         Real (syn-only)  Real E1-R (CV)  Scenes 100%  val_syn  paired_syn
+  DINOv3-base (X2)            85.4%          94.4%          12/30       99.8%     96.7%
+  + driver crops 224          86.8%          95.6%          13/30       99.8%     96.7%
+  + driver crops 448          88.5%          95.6%          13/30       99.8%     96.7%
+
+  Per driver feature (E1-R, %):  before   crops 224   crops 448
+    driver_emotion                63.3      73.3        80.0     <- +10 / +17 points
+    driver_safety_belt            83.3      93.3        86.7     <- +10 / +3
+    driver_phone                  90.0      90.0        90.0     <- no change
+    driver_gender                100.0     100.0       100.0
+    driver_tshirt_color          100.0     100.0       100.0
+  Synthetic-only model: driver_emotion 56.7 -> 83.3 (224) / 80.0 (448).
+  Synthetic results unchanged (99.8%), so nothing else broke.
+
+CONCLUSIONS
+  1. More pixels on the face/torso is the fix for emotion and belt: +1.3 points overall
+     (6 more correct answers), the two weakest features gain 10-17 points each.
+  2. 224 vs 448: same overall score. 448 is better for emotion, 224 for belt, but choosing
+     per feature from these 30 photos would overfit. Default = 224 (4x cheaper); the 448 face
+     crop is a candidate to re-test when we have a GPU and fine-tuning.
+  3. The lap crop does NOT fix the phone (90%, the same 3 photos wrong). The frozen encoder +
+     linear probe never saw a phone in a lap in synthetic training -> next idea: a phone
+     DETECTOR (COCO-pretrained YOLO knows "cell phone" from real photos) as an extra signal (X4).
+  4. Fixed boxes work because the camera is fixed; if the hidden test has drivers sitting
+     very differently, a face/person detector to place the crops would be safer.
+
+NEXT
+  X4: COCO YOLO zero-shot on the driver area -> "phone in hand" signal (and person boxes for
+      rear-seat occupancy). Cheap to test on the 30 real photos.

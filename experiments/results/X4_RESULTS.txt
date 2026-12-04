@@ -1,0 +1,46 @@
+X4 - COCO-PRETRAINED YOLO AS AN EXTRA "PHONE" SIGNAL (zero-shot)
+Run 5 Nov 2026 on local CPU. Scripts: experiments/x4_yolo.py (detection), x4_eval.py (evaluation)
+Detector: YOLO11m (ultralytics, COCO, AGPL-3.0), image size 1280, all boxes with conf >= 0.05
+cached in experiments/cache/x4/. Raw numbers: experiments/results/x4_yolo.json
+=====================================================================================
+
+HYPOTHESIS (from X3)
+  The model misses real phones held in the lap, because synthetic drivers always hold the
+  phone at the ear. A detector trained on real COCO photos should find those phones.
+
+RESULT 1 - the hypothesis was WRONG
+  The 3 real photos the X3 model gets wrong for driver_phone are all FALSE ALARMS:
+  label NO, model says YES (sample_00000, 00021, 00029). It finds every real phone.
+  In all three the driver looks down at the lap with the hands below the image edge -
+  exactly the pose of the real "phone in lap" photos. So the model learned "looking down
+  = phone" from the 24 YES / 6 NO real photos. This is close to the limit of what can be
+  seen; with only 6 NO examples it is also very noisy.
+
+RESULT 2 - YOLO zero-shot is weak on this camera
+  "cell phone" box in the driver area, conf >= 0.25:
+                     recall (phone found)   false alarms   accuracy
+    real (30)              33%                  0%            47%
+    paired_syn (30)         4%                  0%            23%
+    val_syn (146)          46%                  0%            71%
+  At conf >= 0.1 recall rises to 50% (real) / 80% (synthetic), still 0 false alarms.
+  The fisheye view, the small phone and the hand covering it make it hard for COCO YOLO.
+  It never fires on a no-phone photo, so it cannot fix false alarms either.
+  Side check: YOLO "sees" a person in the (always empty) rear seats in 1/3 of the real
+  photos, so it is not a reliable rear-occupancy signal out of the box either.
+
+RESULT 3 - combined with the X3 model (E1-R 5-fold CV, driver_phone only)
+    X3 model alone                    90.0%
+    X3 model + YOLO scores as input   90.0%
+    X3 model OR YOLO (conf >= 0.25)   90.0%
+    YOLO alone (conf >= 0.25)         46.7%
+  No change: YOLO adds nothing for driver_phone. Overall stays at 95.6%.
+
+DECISION
+  - No zero-shot YOLO in the system. It adds latency and an AGPL dependency for no gain.
+  - A YOLO trained on OUR synthetic boxes (free from instance-seg) would be a different
+    experiment, but the current problem (false alarms on 3 photos) is not a detection problem.
+  - driver_phone at 90% on real is accepted for now; the remaining real-photo errors are
+    spread thinly (emotion 73%, suitcase pose, colabottle), each 1-3 photos.
+
+SIDE RESULT (X2 finished): DINOv2-large = 94.4% E1-R, a tie with DINOv3-base at ~4x the
+  cost -> DINOv3-base stays.

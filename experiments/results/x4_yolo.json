@@ -1,0 +1,329 @@
+{
+ "model": "yolo11m.pt",
+ "imgsz": 1280,
+ "zeroshot_real": {
+  "t0.1": {
+   "acc": 0.6,
+   "recall": 0.5,
+   "false_pos": 0.0
+  },
+  "t0.25": {
+   "acc": 0.4666666666666667,
+   "recall": 0.3333333333333333,
+   "false_pos": 0.0
+  },
+  "t0.5": {
+   "acc": 0.36666666666666664,
+   "recall": 0.20833333333333334,
+   "false_pos": 0.0
+  },
+  "n": 30,
+  "n_yes": 24
+ },
+ "zeroshot_paired_syn": {
+  "t0.1": {
+   "acc": 0.6333333333333333,
+   "recall": 0.5416666666666666,
+   "false_pos": 0.0
+  },
+  "t0.25": {
+   "acc": 0.23333333333333334,
+   "recall": 0.041666666666666664,
+   "false_pos": 0.0
+  },
+  "t0.5": {
+   "acc": 0.2,
+   "recall": 0.0,
+   "false_pos": 0.0
+  },
+  "n": 30,
+  "n_yes": 24
+ },
+ "zeroshot_val_syn": {
+  "t0.1": {
+   "acc": 0.8904109589041096,
+   "recall": 0.7974683544303798,
+   "false_pos": 0.0
+  },
+  "t0.25": {
+   "acc": 0.7054794520547946,
+   "recall": 0.45569620253164556,
+   "false_pos": 0.0
+  },
+  "t0.5": {
+   "acc": 0.5205479452054794,
+   "recall": 0.11392405063291139,
+   "false_pos": 0.0
+  },
+  "n": 146,
+  "n_yes": 79
+ },
+ "zeroshot_train": {
+  "t0.1": {
+   "acc": 0.9091666666666667,
+   "recall": 0.8130511463844797,
+   "false_pos": 0.004739336492890996
+  },
+  "t0.25": {
+   "acc": 0.7166666666666667,
+   "recall": 0.400352733686067,
+   "false_pos": 0.0
+  },
+  "t0.5": {
+   "acc": 0.5775,
+   "recall": 0.10582010582010581,
+   "false_pos": 0.0
+  },
+  "n": 1200,
+  "n_yes": 567
+ },
+ "real_rear_person_rate": 0.3333333333333333,
+ "e1r_driver_phone": {
+  "probe": 0.9,
+  "probe+yolo": 0.9,
+  "yolo@0.25": 0.4666666666666667,
+  "probe OR yolo@0.25": 0.9
+ },
+ "per_image": {
+  "sample_00000": {
+   "label": "NO",
+   "yolo_conf_driver": 0.0851,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00001": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00002": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00003": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00004": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00005": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0507,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00006": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0722,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00007": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00008": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00009": {
+   "label": "YES",
+   "yolo_conf_driver": 0.206,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00010": {
+   "label": "YES",
+   "yolo_conf_driver": 0.4542,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "YES",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00011": {
+   "label": "YES",
+   "yolo_conf_driver": 0.7353,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "YES",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00012": {
+   "label": "YES",
+   "yolo_conf_driver": 0.6343,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "YES",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00013": {
+   "label": "YES",
+   "yolo_conf_driver": 0.3804,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "YES",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00014": {
+   "label": "YES",
+   "yolo_conf_driver": 0.1143,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00015": {
+   "label": "YES",
+   "yolo_conf_driver": 0.1659,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00016": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0591,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00017": {
+   "label": "YES",
+   "yolo_conf_driver": 0.269,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "YES",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00018": {
+   "label": "YES",
+   "yolo_conf_driver": 0.5332,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "YES",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00019": {
+   "label": "YES",
+   "yolo_conf_driver": 0.6507,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "YES",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00020": {
+   "label": "YES",
+   "yolo_conf_driver": 0.6238,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "YES",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00021": {
+   "label": "NO",
+   "yolo_conf_driver": 0.0,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00022": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00023": {
+   "label": "YES",
+   "yolo_conf_driver": 0.1413,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00024": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00025": {
+   "label": "NO",
+   "yolo_conf_driver": 0.0,
+   "probe": "NO",
+   "probe+yolo": "NO",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "NO"
+  },
+  "sample_00026": {
+   "label": "YES",
+   "yolo_conf_driver": 0.0551,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  },
+  "sample_00027": {
+   "label": "NO",
+   "yolo_conf_driver": 0.0,
+   "probe": "NO",
+   "probe+yolo": "NO",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "NO"
+  },
+  "sample_00028": {
+   "label": "NO",
+   "yolo_conf_driver": 0.0,
+   "probe": "NO",
+   "probe+yolo": "NO",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "NO"
+  },
+  "sample_00029": {
+   "label": "NO",
+   "yolo_conf_driver": 0.0,
+   "probe": "YES",
+   "probe+yolo": "YES",
+   "yolo@0.25": "NO",
+   "probe OR yolo@0.25": "YES"
+  }
+ }
+}

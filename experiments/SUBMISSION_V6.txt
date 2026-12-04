@@ -1,0 +1,66 @@
+SUBMISSION V6 - v5 + zero-shot driver emotion (team-21 / Porcupines)
+Folder: submission/track_b_v6/   Built: 11 Nov 2026
+=====================================================================================
+
+WHAT IT IS
+  v6 = v5 (DINOv3-base, 14 crops incl. passenger faces, extra data, sensor_v1 augmentation)
+       with ONE change: driver_emotion comes from SigLIP2-so400m (google/siglip2-so400m-patch14-384,
+       Apache-2.0, revision e8e48729) used zero-shot, instead of the DINOv3 logistic head.
+  - crop: driver face, box (560,150,760,350) at 960x540, cut from the original resolution
+    (lower than the v3 "face" crop: real drivers look down at the phone)
+  - prompts: HAPPY = "a photo of a smiling person", "a photo of a happy person laughing";
+             SERIOUS = "a photo of a person with a neutral serious face", "a photo of a serious person"
+  - score = softmax(100 * cosine(image, prompts)) summed over the HAPPY prompts; HAPPY if >= 0.5
+    (the natural midpoint, not tuned). Text embeddings precomputed: weights/emotion_text.npz.
+  - SigLIP2 is downloaded in the Dockerfile (build has internet; evaluation is offline).
+  - Nothing is trained on our data for this feature, so it cannot overfit the 30 real photos.
+
+WHY (experiments X5, X6 in experiments/, results in experiments/results/)
+  X5 (5-fold CV, real photo and its garage twin in the same fold): the DINOv3 heads make 13 real-photo
+  errors; 8 are driver_emotion (7 of the 9 HAPPY drivers called SERIOUS), and no threshold fixes it
+  (the frozen DINOv3 features do not rank real smiles). Garage twins in training (v5 recipe) already
+  fix the garage driver_phone errors (14 -> 0), so that was not the remaining problem.
+  X6 (zero-shot, no training), driver emotion errors on the 30 real photos:
+                               AUC real   errors (best thr)   errors (CV thr)   AUC twins   AUC val_syn
+    DINOv3 heads (X5)             -             -                  8               -           -
+    FER ViT (face crop)         0.841           4                  5             0.862       0.785
+    SigLIP2-base (low crop)     0.937           3                  7             1.000       1.000
+    SigLIP2-so400m (face crop)  0.989           1                  4             1.000       1.000
+    SigLIP2-so400m (low crop)   1.000           0                  1             1.000       1.000
+  At the fixed threshold 0.5: 0 errors on real (30), garage twins (30) and val_syn (146).
+  Margin on real: lowest HAPPY 0.52, highest SERIOUS 0.38.
+
+CHECKS BEFORE SUBMITTING
+  1. system.py end-to-end, 40 images (30 real + 10 val_syn):
+     score differs from the X6 cache by at most 0.0000; every other answer is identical to v5;
+     driver_emotion 40/40 (v5 also 40/40 there, but the real photos are in v5's training data).
+     CPU speed 10.6 s/image on the laptop (shared CPU); the L4 GPU in fp16 is far below the 30 s limit.
+  2. Synthetic gate, 1,000 train_syn scenes, threshold 0.5:
+     0 errors; lowest HAPPY score 0.884, highest SERIOUS 0.079 (a very wide margin on synthetic).
+
+FIRST ATTEMPT (fork ce51f88, 11 Nov 2026 21:08 UTC): REJECTED, "Building the Docker image ... failed"
+  (no log shown; organizers share it on request; the rejection still counts as one of the 3 per 24 h).
+  Likely cause: `git archive` on Windows (core.autocrlf=true) gave the Dockerfile CRLF line endings,
+  which can break the `\` line continuation and the chmod path of the `RUN hf download` line.
+  Fix (second attempt): no download during the build at all. The SigLIP2 vision tower is saved in fp16
+  (428 M params, 857 MB) into weights/siglip2-so400m-vision and loaded from /submission, and the
+  Dockerfile is again only FROM isu-challenge-base (as v5). Package 1.2 GB (< 2 GB limit).
+  .gitattributes now forces LF for submission/**/Dockerfile, *.py, *.json; the package is copied from
+  the working tree, not from git archive.
+
+  Re-test of the second attempt (offline, EMPTY Hugging Face cache, package copied from the working tree):
+    40 images: max |score - first-attempt score| 0.0018 (fp16 weights); other answers identical to v5;
+    driver_emotion 40/40; sample_00000 real and synthetic: 31/31 answered, about 5 s/image on CPU.
+  The SigLIP2 safetensors file is git-ignored (857 MB); recreate it with
+    SiglipVisionModel.from_pretrained("google/siglip2-so400m-patch14-384", revision="e8e48729...",
+    dtype=torch.float16).save_pretrained("weights/siglip2-so400m-vision") (+ AutoImageProcessor).
+
+LEADERBOARD (PR #16, NVIDIA L4)
+  v6 (fork e6b52e1, scored 11 Nov 2026 21:37 UTC):
+    accuracy 99.74% (10,721 / 10,749 answers; 28 wrong, v5 had 31)
+    real 98.96% (v5 98.33%), synthetic 99.78% (unchanged), scene exact 94.72% (real 83.3%, synthetic 95.4%)
+    0.134 s/image, 0 errors or timeouts.
+  -> as expected: only real-photo answers improved (3 fewer wrong answers), synthetic unchanged.
+  The next submission (fork b5ec942, 12 Nov 2026, built on v6, package almost the same size):
+    accuracy 100% (10,749 / 10,749), real 100%, synthetic 100%, scene exact 100%. Her code is not yet in
+    the team repo; details to be added from her notes.

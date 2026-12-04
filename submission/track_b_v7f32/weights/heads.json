@@ -1,0 +1,492 @@
+{
+ "crops": [
+  "full",
+  "driver",
+  "driver_phone",
+  "codriver",
+  "front_objects",
+  "rear_left",
+  "rear_right",
+  "suitcase",
+  "rr_face",
+  "rl_face",
+  "cd_face",
+  "face",
+  "torso",
+  "lap"
+ ],
+ "boxes": {
+  "full": [
+   0,
+   0,
+   960,
+   540
+  ],
+  "driver": [
+   503,
+   104,
+   841,
+   540
+  ],
+  "driver_phone": [
+   614,
+   199,
+   680,
+   300
+  ],
+  "codriver": [
+   140,
+   131,
+   450,
+   540
+  ],
+  "front_objects": [
+   312,
+   367,
+   438,
+   484
+  ],
+  "rear_left": [
+   486,
+   70,
+   618,
+   269
+  ],
+  "rear_right": [
+   316,
+   71,
+   460,
+   401
+  ],
+  "suitcase": [
+   415,
+   168,
+   544,
+   286
+  ],
+  "rr_face": [
+   310,
+   65,
+   440,
+   195
+  ],
+  "rl_face": [
+   515,
+   65,
+   625,
+   175
+  ],
+  "cd_face": [
+   170,
+   110,
+   350,
+   290
+  ]
+ },
+ "driver_boxes": {
+  "face": [
+   570,
+   90,
+   810,
+   330
+  ],
+  "torso": [
+   500,
+   200,
+   800,
+   470
+  ],
+  "lap": [
+   560,
+   330,
+   880,
+   540
+  ]
+ },
+ "features": {
+  "driver_gender": {
+   "crops": [
+    "driver",
+    "full",
+    "face"
+   ],
+   "classes": [
+    "FEMALE",
+    "MALE"
+   ]
+  },
+  "driver_tshirt_color": {
+   "crops": [
+    "driver",
+    "full",
+    "torso"
+   ],
+   "classes": [
+    "BLACK",
+    "WHITE"
+   ]
+  },
+  "driver_emotion": {
+   "crops": [
+    "driver",
+    "full",
+    "face"
+   ],
+   "classes": [
+    "HAPPY",
+    "SERIOUS"
+   ]
+  },
+  "driver_phone": {
+   "crops": [
+    "driver",
+    "full",
+    "driver_phone",
+    "face",
+    "lap"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "driver_safety_belt": {
+   "crops": [
+    "driver",
+    "full",
+    "torso"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "passenger_codriver": {
+   "crops": [
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "passenger_codriver_gender": {
+   "crops": [
+    "codriver",
+    "full",
+    "cd_face"
+   ],
+   "classes": [
+    "FEMALE",
+    "MALE"
+   ]
+  },
+  "passenger_codriver_tshirt_color": {
+   "crops": [
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "BLACK",
+    "WHITE"
+   ]
+  },
+  "passenger_codriver_emotion": {
+   "crops": [
+    "codriver",
+    "full",
+    "cd_face"
+   ],
+   "classes": [
+    "HAPPY",
+    "SERIOUS"
+   ]
+  },
+  "codriver_safety_belt": {
+   "crops": [
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "passenger_rear_seat_left": {
+   "crops": [
+    "rear_left",
+    "full"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "passenger_rear_left_gender": {
+   "crops": [
+    "rear_left",
+    "full",
+    "rl_face"
+   ],
+   "classes": [
+    "FEMALE",
+    "MALE"
+   ]
+  },
+  "passenger_rear_left_tshirt_color": {
+   "crops": [
+    "rear_left",
+    "full",
+    "rl_face"
+   ],
+   "classes": [
+    "BLACK",
+    "WHITE"
+   ]
+  },
+  "passenger_rear_left_emotion": {
+   "crops": [
+    "rear_left",
+    "full",
+    "rl_face"
+   ],
+   "classes": [
+    "HAPPY",
+    "SERIOUS"
+   ]
+  },
+  "passenger_rear_left_safety_belt": {
+   "crops": [
+    "rear_left",
+    "full",
+    "rl_face"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "passenger_rear_seat_right": {
+   "crops": [
+    "rear_right",
+    "full"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "passenger_rear_right_gender": {
+   "crops": [
+    "rear_right",
+    "full",
+    "rr_face"
+   ],
+   "classes": [
+    "FEMALE",
+    "MALE"
+   ]
+  },
+  "passenger_rear_right_tshirt_color": {
+   "crops": [
+    "rear_right",
+    "full",
+    "rr_face"
+   ],
+   "classes": [
+    "BLACK",
+    "WHITE"
+   ]
+  },
+  "passenger_rear_right_emotion": {
+   "crops": [
+    "rear_right",
+    "full",
+    "rr_face"
+   ],
+   "classes": [
+    "HAPPY",
+    "SERIOUS"
+   ]
+  },
+  "passenger_rear_right_safety_belt": {
+   "crops": [
+    "rear_right",
+    "full",
+    "rr_face"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "phone_codriver_seat": {
+   "crops": [
+    "front_objects",
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "phone_codriver_seat_color": {
+   "crops": [
+    "front_objects",
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "BLACK",
+    "WHITE"
+   ]
+  },
+  "colabottle_codriver_seat": {
+   "crops": [
+    "front_objects",
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "colacan_codriver_seat": {
+   "crops": [
+    "front_objects",
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "suitcase": {
+   "crops": [
+    "suitcase",
+    "rear_left",
+    "rear_right",
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "suitcase_color": {
+   "crops": [
+    "suitcase",
+    "rear_left",
+    "rear_right",
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "ANTRACITE",
+    "YELLOW"
+   ]
+  },
+  "suitcase_location": {
+   "crops": [
+    "suitcase",
+    "rear_left",
+    "rear_right",
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "CO_DRIVER_SEAT",
+    "REAR_SEAT"
+   ]
+  },
+  "suitcase_pose": {
+   "crops": [
+    "suitcase",
+    "rear_left",
+    "rear_right",
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "FLAT",
+    "UPWARDS"
+   ]
+  },
+  "baby_seat": {
+   "crops": [
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  },
+  "baby_seat_orientation": {
+   "crops": [
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "FRONT_FACING",
+    "REAR_FACING"
+   ]
+  },
+  "baby": {
+   "crops": [
+    "codriver",
+    "full"
+   ],
+   "classes": [
+    "NO",
+    "YES"
+   ]
+  }
+ },
+ "train": {
+  "recipe": "B: DINOv3-base LoRA + twin consistency",
+  "args": {
+   "fold": "None",
+   "final": "True",
+   "out": "/kaggle/working/b/r16_tw0.5",
+   "export": "/kaggle/working/b/r16_tw0.5/track_b_v6",
+   "init_heads": "auto",
+   "g_folds": "/kaggle/input/notebooks/sudilay/notebook3a553ac5bd/g/folds",
+   "epochs": "3",
+   "batch": "8",
+   "eval_batch": "16",
+   "rank": "16",
+   "alpha": "32",
+   "lora_dropout": "0.05",
+   "lora_layers": "12",
+   "targets": "q_proj,v_proj,o_proj,up_proj,down_proj",
+   "lr_lora": "0.0002",
+   "lr_head": "0.0002",
+   "wd": "0.0001",
+   "twin_weight": "0.5",
+   "real_repeat": "20",
+   "real_aug": "0.5",
+   "syn_aug": "0.5",
+   "amp": "1",
+   "grad_ckpt": "False",
+   "eval_perts": "1",
+   "eval_init": "False",
+   "workers": "2",
+   "seed": "2026",
+   "log_every": "50",
+   "ckpt_every": "200",
+   "max_steps": "0",
+   "live": "20",
+   "model": "None",
+   "device": "cuda",
+   "quick": "0"
+  },
+  "syn_scenes": 5000,
+  "real": 30
+ }
+}

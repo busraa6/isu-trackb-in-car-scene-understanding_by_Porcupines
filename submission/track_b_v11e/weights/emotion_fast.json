@@ -1,0 +1,22 @@
+{
+ "model": "google/siglip2-so400m-patch16-256",
+ "revision": "e8708ab72d125807e45b36fb7d4e0aacbb59f379",
+ "prompts_happy": [
+  "a photo of a smiling person",
+  "a photo of a happy person laughing"
+ ],
+ "prompts_serious": [
+  "a photo of a person with a neutral serious face",
+  "a photo of a serious person"
+ ],
+ "box_960": [
+  560,
+  150,
+  760,
+  350
+ ],
+ "scale": 100,
+ "threshold": 0.5,
+ "path": "siglip2-so400m-patch16-256-vision",
+ "band": 0.25
+}

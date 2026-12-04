@@ -1,0 +1,2 @@
+Vision tower of google/siglip2-so400m-patch14-384 (revision e8e487298228002f3d8a82e0cd5c8ea9c567f57f),
+saved in float16 without changes. License: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).

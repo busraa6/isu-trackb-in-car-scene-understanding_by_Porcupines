@@ -1,0 +1,358 @@
+{
+ "E1 sentetik": {
+  "n": 3022,
+  "accuracy": 0.99933818663137,
+  "mean_confidence": 0.9906178116798401,
+  "ece": 0.008720315366608666,
+  "risk_coverage": [
+   {
+    "threshold": 0.5,
+    "coverage": 1.0,
+    "accuracy_above": 0.99933818663137,
+    "accuracy_below": null
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.9970218398411648,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.7777777777777778
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.9923891462607545,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9130434782608695
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.9818001323626737,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9636363636363636
+   },
+   {
+    "threshold": 0.95,
+    "coverage": 0.9629384513567174,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9821428571428571
+   },
+   {
+    "threshold": 0.99,
+    "coverage": 0.8401720714758438,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9958592132505176
+   },
+   {
+    "threshold": 0.999,
+    "coverage": 0.4119788219722038,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9988745075970737
+   }
+  ]
+ },
+ "E1-R sentetik": {
+  "n": 3022,
+  "accuracy": 0.99933818663137,
+  "mean_confidence": 0.9905575513839722,
+  "ece": 0.008780661815053813,
+  "risk_coverage": [
+   {
+    "threshold": 0.5,
+    "coverage": 1.0,
+    "accuracy_above": 0.99933818663137,
+    "accuracy_below": null
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.9970218398411648,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.7777777777777778
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.9923891462607545,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9130434782608695
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.9818001323626737,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9636363636363636
+   },
+   {
+    "threshold": 0.95,
+    "coverage": 0.9622766379880874,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9824561403508771
+   },
+   {
+    "threshold": 0.99,
+    "coverage": 0.8414956982131039,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9958246346555324
+   },
+   {
+    "threshold": 0.999,
+    "coverage": 0.40966247518199866,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9988789237668162
+   }
+  ]
+ },
+ "E1 gerçek": {
+  "n": 478,
+  "accuracy": 0.7238493723849372,
+  "mean_confidence": 0.8981952667236328,
+  "ece": 0.17551775956253626,
+  "risk_coverage": [
+   {
+    "threshold": 0.5,
+    "coverage": 1.0,
+    "accuracy_above": 0.7238493723849372,
+    "accuracy_below": null
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.8661087866108786,
+    "accuracy_above": 0.7536231884057971,
+    "accuracy_below": 0.53125
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.7635983263598326,
+    "accuracy_above": 0.7780821917808219,
+    "accuracy_below": 0.5486725663716814
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.6820083682008368,
+    "accuracy_above": 0.8067484662576687,
+    "accuracy_below": 0.5460526315789473
+   },
+   {
+    "threshold": 0.95,
+    "coverage": 0.600418410041841,
+    "accuracy_above": 0.8536585365853658,
+    "accuracy_below": 0.5287958115183246
+   },
+   {
+    "threshold": 0.99,
+    "coverage": 0.46234309623430964,
+    "accuracy_above": 0.8959276018099548,
+    "accuracy_below": 0.5758754863813229
+   },
+   {
+    "threshold": 0.999,
+    "coverage": 0.30962343096234307,
+    "accuracy_above": 0.9324324324324325,
+    "accuracy_below": 0.6303030303030303
+   }
+  ]
+ },
+ "E1 gerçek + sıcaklık": {
+  "n": 478,
+  "accuracy": 0.7238493723849372,
+  "mean_confidence": 0.7442671656608582,
+  "ece": 0.04185236236041559,
+  "risk_coverage": [
+   {
+    "threshold": 0.5,
+    "coverage": 1.0,
+    "accuracy_above": 0.7238493723849372,
+    "accuracy_below": null
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.5899581589958159,
+    "accuracy_above": 0.8546099290780141,
+    "accuracy_below": 0.5357142857142857
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.4330543933054393,
+    "accuracy_above": 0.9178743961352657,
+    "accuracy_below": 0.5756457564575646
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.200836820083682,
+    "accuracy_above": 0.96875,
+    "accuracy_below": 0.662303664921466
+   },
+   {
+    "threshold": 0.95,
+    "coverage": 0.0502092050209205,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.7092511013215859
+   },
+   {
+    "threshold": 0.99,
+    "coverage": 0.0,
+    "accuracy_above": null,
+    "accuracy_below": 0.7238493723849372
+   },
+   {
+    "threshold": 0.999,
+    "coverage": 0.0,
+    "accuracy_above": null,
+    "accuracy_below": 0.7238493723849372
+   }
+  ],
+  "temperatures": [
+   3.7755,
+   3.7755,
+   3.7755,
+   3.7755,
+   3.5636
+  ],
+  "low_confidence_features": {
+   "driver_gender": 30,
+   "driver_tshirt_color": 30,
+   "driver_emotion": 30,
+   "driver_phone": 30,
+   "driver_safety_belt": 30,
+   "passenger_codriver": 30,
+   "passenger_rear_seat_left": 30,
+   "passenger_rear_seat_right": 30,
+   "phone_codriver_seat": 30,
+   "colabottle_codriver_seat": 30,
+   "colacan_codriver_seat": 30,
+   "suitcase": 30,
+   "baby_seat": 30,
+   "baby_seat_orientation": 19,
+   "baby": 19,
+   "suitcase_color": 15,
+   "suitcase_location": 15,
+   "suitcase_pose": 15,
+   "phone_codriver_seat_color": 5
+  }
+ },
+ "E1-R gerçek": {
+  "n": 478,
+  "accuracy": 0.9288702928870293,
+  "mean_confidence": 0.9625523686408997,
+  "ece": 0.04250506140198169,
+  "risk_coverage": [
+   {
+    "threshold": 0.5,
+    "coverage": 1.0,
+    "accuracy_above": 0.9288702928870293,
+    "accuracy_below": null
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.9644351464435147,
+    "accuracy_above": 0.9370932754880694,
+    "accuracy_below": 0.7058823529411765
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.9330543933054394,
+    "accuracy_above": 0.9439461883408071,
+    "accuracy_below": 0.71875
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.8828451882845189,
+    "accuracy_above": 0.957345971563981,
+    "accuracy_below": 0.7142857142857143
+   },
+   {
+    "threshold": 0.95,
+    "coverage": 0.8179916317991632,
+    "accuracy_above": 0.9744245524296675,
+    "accuracy_below": 0.7241379310344828
+   },
+   {
+    "threshold": 0.99,
+    "coverage": 0.6820083682008368,
+    "accuracy_above": 0.99079754601227,
+    "accuracy_below": 0.7960526315789473
+   },
+   {
+    "threshold": 0.999,
+    "coverage": 0.4435146443514644,
+    "accuracy_above": 0.9952830188679245,
+    "accuracy_below": 0.8759398496240601
+   }
+  ]
+ },
+ "E1-R gerçek + sıcaklık": {
+  "n": 478,
+  "accuracy": 0.9288702928870293,
+  "mean_confidence": 0.9257531762123108,
+  "ece": 0.02586535055767044,
+  "risk_coverage": [
+   {
+    "threshold": 0.5,
+    "coverage": 1.0,
+    "accuracy_above": 0.9288702928870293,
+    "accuracy_below": null
+   },
+   {
+    "threshold": 0.7,
+    "coverage": 0.9309623430962343,
+    "accuracy_above": 0.9438202247191011,
+    "accuracy_below": 0.7272727272727273
+   },
+   {
+    "threshold": 0.8,
+    "coverage": 0.8619246861924686,
+    "accuracy_above": 0.9660194174757282,
+    "accuracy_below": 0.696969696969697
+   },
+   {
+    "threshold": 0.9,
+    "coverage": 0.7698744769874477,
+    "accuracy_above": 0.9864130434782609,
+    "accuracy_below": 0.7363636363636363
+   },
+   {
+    "threshold": 0.95,
+    "coverage": 0.6359832635983264,
+    "accuracy_above": 0.9901315789473685,
+    "accuracy_below": 0.8218390804597702
+   },
+   {
+    "threshold": 0.99,
+    "coverage": 0.3619246861924686,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.8885245901639345
+   },
+   {
+    "threshold": 0.999,
+    "coverage": 0.04602510460251046,
+    "accuracy_above": 1.0,
+    "accuracy_below": 0.9254385964912281
+   }
+  ],
+  "temperatures": [
+   1.6818,
+   1.6818,
+   1.7818,
+   1.6818,
+   1.5874
+  ],
+  "low_confidence_features": {
+   "driver_safety_belt": 29,
+   "driver_emotion": 28,
+   "suitcase": 28,
+   "driver_tshirt_color": 27,
+   "driver_gender": 23,
+   "driver_phone": 21,
+   "colabottle_codriver_seat": 18,
+   "baby_seat_orientation": 18,
+   "baby_seat": 16,
+   "phone_codriver_seat": 15,
+   "suitcase_color": 15,
+   "suitcase_pose": 14,
+   "colacan_codriver_seat": 13,
+   "baby": 12,
+   "passenger_rear_seat_left": 10,
+   "passenger_rear_seat_right": 8,
+   "phone_codriver_seat_color": 5,
+   "suitcase_location": 4,
+   "passenger_codriver": 1
+  }
+ }
+}

@@ -1,0 +1,26 @@
+# Environment and caches
+.venv/
+cache/
+experiments/cache/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+# Data and external code (the starter kit is cloned separately, the data come from Hugging Face)
+Starterkit-ICSE-2027/
+downloads/
+
+# Large experiment outputs
+reports/experiments/*/predictions.jsonl
+reports/experiments/*/probabilities.npz
+reports/experiments/*/*__*.json
+
+# Credentials
+.kaggle/
+kaggle.json
+.env
+
+# Model weights (size and licences; rebuilt as described in README.md)
+*.safetensors
+*.pt

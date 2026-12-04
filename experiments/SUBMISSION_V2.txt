@@ -1,0 +1,49 @@
+SUBMISSION V2 - DINOv3-base + driver crops (team-21 / Porcupines)
+Folder: submission/track_b_dinov3/   Built by: experiments/submission_build/build_heads.py
+=====================================================================================
+
+METHODS USED (in order, inside system.py)
+  1. Resize to 960x540 (synthetic size; real 1920x1080 photos are halved). No image filter (X1).
+  2. 11 fixed crops:
+       8 seat crops from the synthetic instance masks (same boxes as v1):
+         full, driver, driver_phone, codriver, front_objects, rear_left, rear_right, suitcase
+       + 3 driver detail crops (X3), cut from the ORIGINAL resolution image:
+         face (570,90,810,330)  torso (500,200,800,470)  lap (560,330,880,540)  at 960x540 scale
+  3. Encoder: DINOv3 ViT-B/16 (facebook/dinov3-vitb16-pretrain-lvd1689m), frozen, fp32.
+     Per crop [CLS token, mean of patch tokens] = 1536 numbers (4 register tokens skipped).
+     Full image 384x224, crops 224x224.                                                    (X2)
+  4. Heads: one logistic regression per feature on its crops (the "mapped" probe);
+     driver features also see face/torso/lap:
+       emotion, gender -> driver+full+face; t-shirt, belt -> driver+full+torso;
+       phone -> driver+full+driver_phone+face+lap.                                         (X3)
+     C chosen on a synthetic holdout; final fit on all 4,784 train_syn + 30 real photos x20 (E1-R).
+     Exported as plain numpy (heads.npz + heads.json, no pickle).
+  5. Rules (the shared rule layer): baby seat -> no co-driver; occupied co-driver seat -> no objects
+     on it, suitcase not on it. Every scored key is always answered.
+  NOT used: VLM, image filters, mean shift, encoder combinations, YOLO, augmentation (see below).
+  Data rules kept: base 00030-00059 never used (not even their synthetic twins); extended 0000-0039
+  and 4000-4999 excluded (copies of base scenes).
+
+WEIGHTS / PACKAGING
+  weights/dinov3-vitb16/model.safetensors (343 MB) is bundled in the encrypted submission because
+  DINOv3 is gated on Hugging Face and the Docker build has no token. NOT in git (100 MB limit):
+    hf download facebook/dinov3-vitb16-pretrain-lvd1689m model.safetensors --local-dir <tmp>
+  DINOv3 License: redistribution allowed with a copy of the licence (weights/dinov3-vitb16/LICENSE.md);
+  the paper must acknowledge DINOv3.
+  Dockerfile: FROM isu-challenge-base only (transformers 4.57 in the base image supports DINOv3).
+
+COMPARISON WITH SUDE'S V1 (the submission on the leaderboard)
+                         v1                              v2 (this)
+  encoder                DINOv2-small (22M)              DINOv3-base (86M)
+  crops                  8                               11 (+ face, torso, lap)
+  augmentation           sensor_v1 (blur/noise/shift)    none
+  CV on 30 real (E1-R)   93.9%                           95.6% (heads on a 1,200 subset; full set TBD)
+  val_syn (146)          99.9%                           99.8%
+  real, syn-only train   72.4%                           86.8%
+  hidden leaderboard     98.43% (real 96.66%, synthetic 98.51%, exact 72.1%, 0.053 s)
+                         v2 (commit 739c5bc, 6 Nov): 98.93% (real 97.91%, synthetic 98.98%, exact 80.0%,
+                         exact real 66.7%, 0.091 s/image on L4)
+  Risk: the hidden synthetic set (500) is harder than val_syn (98.5 vs 99.9) and the robustness
+  table shows that blur / noise / JPEG / camera shift cost 3-8 points WITHOUT augmentation and
+  augmentation recovers most of it. v2 has no augmentation -> v3 = v2 + sensor_v1 augmentation
+  (see SUBMISSION_V3.txt).

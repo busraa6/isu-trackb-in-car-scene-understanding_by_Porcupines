@@ -1,0 +1,16 @@
+perturbation,group,kind,E1-R syn,E1-R real,E1-R+aug syn,E1-R+aug real
+clean,—,temiz,0.9993,0.9289,0.9987,0.9393
+shift_x10,kamera,görülen,0.9884,0.9226,0.9907,0.9289
+shift_x20,kamera,görülen,0.9725,0.9226,0.9841,0.9393
+shift_y20,kamera,görülen,0.9851,0.9331,0.9904,0.9414
+shift_xy40,kamera,görülen,0.9428,0.8996,0.9633,0.9121
+zoom_1.10,kamera,görülmeyen,0.9699,0.9247,0.9858,0.9226
+rotate_3deg,kamera,görülmeyen,0.9676,0.931,0.9894,0.9435
+dark_0.6,ışık/renk,görülmeyen,0.996,0.931,0.9967,0.9372
+bright_1.4,ışık/renk,görülmeyen,0.9977,0.931,0.998,0.931
+contrast_0.6,ışık/renk,görülmeyen,0.996,0.9351,0.9944,0.9372
+warm_wb,ışık/renk,görülmeyen,0.9944,0.9226,0.9921,0.931
+desat_0.5,ışık/renk,görülmeyen,0.995,0.9247,0.9964,0.9268
+blur_r2,sensör,görülen,0.9464,0.9038,0.9878,0.9351
+noise_s10,sensör,görülen,0.9338,0.8975,0.9798,0.9247
+jpeg_q20,sensör,görülmeyen,0.9153,0.8766,0.9613,0.9226

@@ -1,0 +1,36 @@
+SUBMISSION V3 - DINOv3-base + driver crops + sensor augmentation (team-21 / Porcupines)
+Folder: submission/track_b_dinov3_aug/   Heads built on Colab (T4) with experiments/colab/build_v3.ipynb
+Submitted: 6 Nov 2026, commit 135cbe4 on fork branch team-21-track-b (PR #16)
+=====================================================================================
+
+WHAT IT IS
+  v3 = v2 (see SUBMISSION_V2.txt: same system.py, Dockerfile, crops, encoder, rules)
+       + sensor augmentation (sensor_v1, SensorAugment(seed=2026) from src/isu/robustness.py):
+         one augmented copy of every train_syn image: uniform +-15 px shift, then noise (sigma 3-15)
+         or blur (radius 0.5-2.5), applied to the 960x540 image before cropping.
+  Training set of the heads: 4,784 clean train_syn + 4,784 augmented copies + 30 real photos x20.
+  The penalty C of each head is still chosen on clean data (as in v1).
+  Only heads.npz / heads.json differ from v2. DINOv3 weights are bundled as for v2.
+
+CHECKS BEFORE SUBMITTING
+  val_syn 99.83% (v2 99.97%), paired_syn 96.86% (v2 96.86%)
+  system.py: all 31 features answered, 169-226 ms/image on T4
+  val_syn (146) under 14 perturbations:   v2        v3
+    clean                                         99.97%    99.83%
+    shift_x10 / x20 / y20                         99.77 / 99.44 / 99.64    99.93 / 99.74 / 99.57
+    shift_xy40                                    95.63%    96.92%
+    zoom_1.10 / rotate_3deg                       99.40 / 99.47    99.67 / 99.80
+    dark / bright / contrast / warm_wb / desat    99.87 / 99.83 / 99.93 / 99.93 / 99.80    99.87 / 99.87 / 99.90 / 99.54 / 99.87
+    blur_r2                                       96.72%    99.01%
+    noise_s10                                     95.63%    99.07%
+    jpeg_q20 (not in the augmentation)            93.02%    95.30%
+    mean perturbed                                98.44%    99.15%
+
+HIDDEN LEADERBOARD
+                     v1          v2        v3 (this)
+  accuracy           98.43%      98.93%    99.08%
+  real (30)          96.66%      97.91%    98.54%
+  synthetic (500)    98.51%      98.98%    99.10%
+  scene exact        72.1%       80.0%     83.0%
+  scene exact real   60.0%       66.7%     76.7%
+  s / image (L4)     0.053       0.091     0.091

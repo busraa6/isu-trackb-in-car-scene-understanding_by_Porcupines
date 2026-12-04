@@ -1,0 +1,490 @@
+{
+ "encoder": "dinov2_small",
+ "weight": 20.0,
+ "n": {
+  "val_syn": 146,
+  "real": 30
+ },
+ "results": [
+  {
+   "perturbation": "clean",
+   "group": "—",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9993,
+   "flip_rate": 0.0
+  },
+  {
+   "perturbation": "clean",
+   "group": "—",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.7238,
+   "flip_rate": 0.0
+  },
+  {
+   "perturbation": "clean",
+   "group": "—",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9993,
+   "flip_rate": 0.0
+  },
+  {
+   "perturbation": "clean",
+   "group": "—",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.9289,
+   "flip_rate": 0.0
+  },
+  {
+   "perturbation": "shift_x10",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9887,
+   "flip_rate": 0.0426
+  },
+  {
+   "perturbation": "shift_x10",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.6778,
+   "flip_rate": 0.1172
+  },
+  {
+   "perturbation": "shift_x10",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9884,
+   "flip_rate": 0.0442
+  },
+  {
+   "perturbation": "shift_x10",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.9226,
+   "flip_rate": 0.0667
+  },
+  {
+   "perturbation": "shift_x20",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9735,
+   "flip_rate": 0.0656
+  },
+  {
+   "perturbation": "shift_x20",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.7008,
+   "flip_rate": 0.1387
+  },
+  {
+   "perturbation": "shift_x20",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9725,
+   "flip_rate": 0.0654
+  },
+  {
+   "perturbation": "shift_x20",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.9226,
+   "flip_rate": 0.0882
+  },
+  {
+   "perturbation": "shift_y20",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9858,
+   "flip_rate": 0.0486
+  },
+  {
+   "perturbation": "shift_y20",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.705,
+   "flip_rate": 0.1075
+  },
+  {
+   "perturbation": "shift_y20",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9851,
+   "flip_rate": 0.0515
+  },
+  {
+   "perturbation": "shift_y20",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.9331,
+   "flip_rate": 0.071
+  },
+  {
+   "perturbation": "shift_xy40",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9411,
+   "flip_rate": 0.1175
+  },
+  {
+   "perturbation": "shift_xy40",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.7113,
+   "flip_rate": 0.1548
+  },
+  {
+   "perturbation": "shift_xy40",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9428,
+   "flip_rate": 0.1198
+  },
+  {
+   "perturbation": "shift_xy40",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.8996,
+   "flip_rate": 0.1226
+  },
+  {
+   "perturbation": "zoom_1.10",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9702,
+   "flip_rate": 0.0813
+  },
+  {
+   "perturbation": "zoom_1.10",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.7322,
+   "flip_rate": 0.143
+  },
+  {
+   "perturbation": "zoom_1.10",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9699,
+   "flip_rate": 0.0851
+  },
+  {
+   "perturbation": "zoom_1.10",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.9247,
+   "flip_rate": 0.1022
+  },
+  {
+   "perturbation": "rotate_3deg",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9672,
+   "flip_rate": 0.0846
+  },
+  {
+   "perturbation": "rotate_3deg",
+   "group": "kamera",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.6987,
+   "flip_rate": 0.1409
+  },
+  {
+   "perturbation": "rotate_3deg",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9676,
+   "flip_rate": 0.0855
+  },
+  {
+   "perturbation": "rotate_3deg",
+   "group": "kamera",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.931,
+   "flip_rate": 0.0989
+  },
+  {
+   "perturbation": "dark_0.6",
+   "group": "ışık/renk",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.996,
+   "flip_rate": 0.0201
+  },
+  {
+   "perturbation": "dark_0.6",
+   "group": "ışık/renk",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.7197,
+   "flip_rate": 0.0409
+  },
+  {
+   "perturbation": "dark_0.6",
+   "group": "ışık/renk",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.996,
+   "flip_rate": 0.0201
+  },
+  {
+   "perturbation": "dark_0.6",
+   "group": "ışık/renk",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.931,
+   "flip_rate": 0.029
+  },
+  {
+   "perturbation": "bright_1.4",
+   "group": "ışık/renk",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9977,
+   "flip_rate": 0.0139
+  },
+  {
+   "perturbation": "bright_1.4",
+   "group": "ışık/renk",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.7427,
+   "flip_rate": 0.0559
+  },
+  {
+   "perturbation": "bright_1.4",
+   "group": "ışık/renk",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9977,
+   "flip_rate": 0.0148
+  },
+  {
+   "perturbation": "bright_1.4",
+   "group": "ışık/renk",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.931,
+   "flip_rate": 0.0366
+  },
+  {
+   "perturbation": "contrast_0.6",
+   "group": "ışık/renk",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.996,
+   "flip_rate": 0.0212
+  },
+  {
+   "perturbation": "contrast_0.6",
+   "group": "ışık/renk",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.7176,
+   "flip_rate": 0.0344
+  },
+  {
+   "perturbation": "contrast_0.6",
+   "group": "ışık/renk",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.996,
+   "flip_rate": 0.0205
+  },
+  {
+   "perturbation": "contrast_0.6",
+   "group": "ışık/renk",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.9351,
+   "flip_rate": 0.0237
+  },
+  {
+   "perturbation": "warm_wb",
+   "group": "ışık/renk",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9944,
+   "flip_rate": 0.0245
+  },
+  {
+   "perturbation": "warm_wb",
+   "group": "ışık/renk",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.728,
+   "flip_rate": 0.0634
+  },
+  {
+   "perturbation": "warm_wb",
+   "group": "ışık/renk",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9944,
+   "flip_rate": 0.0247
+  },
+  {
+   "perturbation": "warm_wb",
+   "group": "ışık/renk",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.9226,
+   "flip_rate": 0.0462
+  },
+  {
+   "perturbation": "desat_0.5",
+   "group": "ışık/renk",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9954,
+   "flip_rate": 0.0232
+  },
+  {
+   "perturbation": "desat_0.5",
+   "group": "ışık/renk",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.7259,
+   "flip_rate": 0.0634
+  },
+  {
+   "perturbation": "desat_0.5",
+   "group": "ışık/renk",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.995,
+   "flip_rate": 0.0236
+  },
+  {
+   "perturbation": "desat_0.5",
+   "group": "ışık/renk",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.9247,
+   "flip_rate": 0.0366
+  },
+  {
+   "perturbation": "blur_r2",
+   "group": "sensör",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9441,
+   "flip_rate": 0.1138
+  },
+  {
+   "perturbation": "blur_r2",
+   "group": "sensör",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.6946,
+   "flip_rate": 0.1548
+  },
+  {
+   "perturbation": "blur_r2",
+   "group": "sensör",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9464,
+   "flip_rate": 0.1109
+  },
+  {
+   "perturbation": "blur_r2",
+   "group": "sensör",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.9038,
+   "flip_rate": 0.1075
+  },
+  {
+   "perturbation": "noise_s10",
+   "group": "sensör",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.9315,
+   "flip_rate": 0.1288
+  },
+  {
+   "perturbation": "noise_s10",
+   "group": "sensör",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.6653,
+   "flip_rate": 0.129
+  },
+  {
+   "perturbation": "noise_s10",
+   "group": "sensör",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9338,
+   "flip_rate": 0.1268
+  },
+  {
+   "perturbation": "noise_s10",
+   "group": "sensör",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.8975,
+   "flip_rate": 0.1032
+  },
+  {
+   "perturbation": "jpeg_q20",
+   "group": "sensör",
+   "system": "E1",
+   "domain": "syn",
+   "accuracy": 0.908,
+   "flip_rate": 0.1425
+  },
+  {
+   "perturbation": "jpeg_q20",
+   "group": "sensör",
+   "system": "E1",
+   "domain": "real",
+   "accuracy": 0.6653,
+   "flip_rate": 0.1785
+  },
+  {
+   "perturbation": "jpeg_q20",
+   "group": "sensör",
+   "system": "E1-R",
+   "domain": "syn",
+   "accuracy": 0.9153,
+   "flip_rate": 0.1352
+  },
+  {
+   "perturbation": "jpeg_q20",
+   "group": "sensör",
+   "system": "E1-R",
+   "domain": "real",
+   "accuracy": 0.8766,
+   "flip_rate": 0.1398
+  }
+ ]
+}
