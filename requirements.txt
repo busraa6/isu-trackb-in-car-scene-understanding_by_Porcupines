@@ -1,0 +1,15 @@
+# Environment for the library, scripts, tests and notebooks (Python 3.12).
+# The final submission itself needs nothing beyond the challenge base image (see submission/track_b_v11e/Dockerfile).
+torch>=2.6
+transformers>=4.57,<5
+huggingface_hub
+safetensors
+scikit-learn
+joblib
+numpy
+pandas
+pillow
+packaging
+
+# Only for experiment X4 (YOLO person/object detector baseline):
+# ultralytics

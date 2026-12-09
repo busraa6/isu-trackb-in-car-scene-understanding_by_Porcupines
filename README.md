@@ -53,8 +53,9 @@ all measured numbers: [`reports/results.csv`](reports/results.csv).
 
 ## Reproducing the final system
 
-1. **Environment.** Python 3.12, `torch`, `transformers>=4.57,<5`, `scikit-learn`, `safetensors`, `pillow`,
-   `numpy`, `pandas`. Clone the official [starter kit](https://github.com/isu-challenge/Starterkit-ICSE-2027) into
+1. **Environment.** Python 3.12 and `pip install -r requirements.txt` (`torch`, `transformers>=4.57,<5`,
+   `scikit-learn`, `safetensors`, `pillow`, `numpy`, `pandas`, `huggingface_hub`, `joblib`). Run the library tests with
+   `python tests/test_isu.py` after fetching the data (step 2). Clone the official [starter kit](https://github.com/isu-challenge/Starterkit-ICSE-2027) into
    `Starterkit-ICSE-2027/`; the scoring code is imported from there unchanged.
 2. **Data.** `ISU-Test/isu-challenge-dataset` at revision `e9a8eb3` (`scripts/fetch_data.py`). Revisions published
    before 2026-10-26 still contain the withheld real test scenes and must not be used.
